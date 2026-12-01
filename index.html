@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b55">
+  <meta name="description" content="DormMate — жатақханадағы бос орындар мен өтініштер">
+  <link rel="manifest" href="/mobile/manifest.json">
+  <link rel="icon" href="/mobile/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/mobile/styles.css">
+  <title>DormMate · Студент кабинеті</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/mobile/" aria-label="DormMate басты беті"><span class="brand-mark">⌂</span><span>DormMate</span></a>
+    <span class="top-note">Жатақхана студентіне арналған</span>
+  </header>
+  <main class="shell">
+    <section id="auth-view" class="auth-layout">
+      <div class="intro">
+        <p class="eyebrow">Жатақхана бір қадам жақын</p>
+        <h1>Бос орынды көріп,<br>өтінішті онлайн жіберіңіз.</h1>
+        <p class="muted">Өтінішіңіздің мәртебесін және хабарламаларды осы жерден бақылайсыз.</p>
+        <div class="trust-line"><span class="dot"></span> DormMate студент кабинеті</div>
+      </div>
+      <div class="card auth-card">
+        <div class="switcher" role="tablist" aria-label="Кіру не тіркелу">
+          <button class="switch active" id="login-tab" type="button">Кіру</button>
+          <button class="switch" id="register-tab" type="button">Тіркелу</button>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label>Пайдаланушы аты<input name="username" autocomplete="username" required minlength="3" placeholder="Мысалы: student03"></label>
+          <label>Құпиясөз<input name="password" type="password" autocomplete="current-password" required placeholder="Құпиясөзіңіз"></label>
+          <button class="button primary" type="submit">Жүйеге кіру <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-form" class="form-stack hidden">
+          <p class="form-hint">Тіркелу үшін әкімші берген студенттік билет нөмірі қажет.</p>
+          <label>Студенттік билет нөмірі<input name="student_number" required minlength="4" placeholder="ST-2026-003"></label>
+          <label>Пайдаланушы аты<input name="username" autocomplete="username" required minlength="3" pattern="[A-Za-z0-9_.-]+" placeholder="student03"></label>
+          <label>Құпиясөз<input name="password" type="password" autocomplete="new-password" required minlength="10" placeholder="Кемінде 10 таңба"></label>
+          <button class="button primary" type="submit">Аккаунт ашу <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="auth-message" class="notice" role="status" aria-live="polite"></p>
+        <p class="demo-note">Демо: студент нөмірі <strong>ST-2026-003</strong>. Әкімші аккаунты осы бетке кірмейді.</p>
+      </div>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow">СТУДЕНТ КАБИНЕТІ</p><h1>Сәлем! <span id="username"></span></h1><p class="muted">Бөлмелерді қарап, өтінішіңіздің күйін бақылаңыз.</p></div>
+        <button id="logout" class="button secondary" type="button">Шығу</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Бөлмелер</span><strong id="room-count">—</strong><small>Жатақханадағы бөлмелер</small></article>
+        <article class="stat-card"><span>Бос орындар</span><strong id="place-count">—</strong><small>Қазір қолжетімді орындар</small></article>
+        <article class="stat-card"><span>Өтініштерім</span><strong id="application-count">—</strong><small>Жеке өтініштер саны</small></article>
+      </div>
+      <div class="content-grid">
+        <section class="card section-card">
+          <div class="section-heading"><div><p class="eyebrow">ТАҢДАУ</p><h2>Бос орындар</h2></div><button id="refresh" class="icon-button" type="button" aria-label="Жаңарту" title="Жаңарту">↻</button></div>
+          <div id="rooms" class="room-list"><p class="muted">Бөлмелер жүктеліп жатыр…</p></div>
+        </section>
+        <div class="side-column">
+          <section class="card section-card">
+            <div class="section-heading"><div><p class="eyebrow">ЖЕКЕ</p><h2>Өтініштерім</h2></div></div>
+            <div id="applications" class="stack-list"><p class="muted">Өтініштер жүктеліп жатыр…</p></div>
+          </section>
+          <section class="card section-card">
+            <div class="section-heading"><div><p class="eyebrow">ЖАҢАЛЫҚТАР</p><h2>Хабарламалар</h2></div></div>
+            <div id="notifications" class="stack-list"><p class="muted">Хабарламалар жүктеліп жатыр…</p></div>
+          </section>
+        </div>
+      </div>
+      <p id="dashboard-message" class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <footer>© DormMate · Жатақханадағы орындар мен өтініштерді басқару</footer>
+  </main>
+  <script src="/mobile/app.js" defer></script>
+</body>
+</html>
